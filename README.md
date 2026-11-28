@@ -32,10 +32,12 @@ npm run dev:api      # in a second terminal: Python API on :5328 (proxied at /ap
    ```
 2. On https://vercel.com/new, import the repository. Framework preset: **Next.js** (auto-detected). Click **Deploy**.
    Vercel automatically deploys `api/contact.py` as a Python function at `/api/contact`.
-3. *(Optional)* To receive form submissions by email, add these env vars in Vercel → Settings → Environment Variables, then redeploy:
-   - `RESEND_API_KEY` — from https://resend.com
-   - `CONTACT_TO_EMAIL` — your inbox
-   - `CONTACT_FROM_EMAIL` — a verified sender (defaults to `onboarding@resend.dev`)
+3. *(Optional)* To receive form submissions by email (sent through AgentMail), add these env vars in Vercel → Settings → Environment Variables, then redeploy:
+   - `AGENTMAIL_API_KEY` — an API key from the AgentMail dashboard (https://agentmail.to)
+   - `AGENTMAIL_INBOX_ID` — the AgentMail inbox that sends the notification (e.g. `you@agentmail.to`)
+   - `CONTACT_TO_EMAIL` — the inbox that should receive inquiries
+
+   Replying to a notification email goes straight to the person who filled in the form.
 
    Without them, submissions still succeed and are visible in Vercel → Logs.
 

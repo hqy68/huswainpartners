@@ -5,9 +5,9 @@ POST /api/contact  (JSON body)
   { name, email, role, school, event, message, website (honeypot) }
 
 Optional environment variables (set in Vercel → Project → Settings → Environment Variables):
-  RESEND_API_KEY     API key from https://resend.com to email inquiries to you
-  CONTACT_TO_EMAIL   Address that receives inquiries
-  CONTACT_FROM_EMAIL Verified sender address (default: onboarding@resend.dev)
+  AGENTMAIL_API_KEY   API key from the AgentMail dashboard (https://agentmail.to)
+  AGENTMAIL_INBOX_ID  AgentMail inbox that sends the notification, e.g. hu-2768@agentmail.to
+  CONTACT_TO_EMAIL    Address that receives inquiries
 
 Without these, inquiries are validated and written to the function logs
 (viewable in the Vercel dashboard), so the form still works out of the box.
@@ -20,6 +20,7 @@ import re
 import html
 import urllib.request
 import urllib.error
+import urllib.parse
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 MAX_LEN = {"name": 100, "email": 200, "role": 40, "school": 150, "event": 150, "message": 3000}
@@ -44,32 +45,46 @@ def validate(data):
 
 
 def send_email(inquiry):
-    api_key = os.environ.get("RESEND_API_KEY")
+    """Email the inquiry to CONTACT_TO_EMAIL via AgentMail. Returns True if sent."""
+    api_key = os.environ.get("AGENTMAIL_API_KEY")
+    inbox_id = os.environ.get("AGENTMAIL_INBOX_ID")
     to_addr = os.environ.get("CONTACT_TO_EMAIL")
-    if not api_key or not to_addr:
+    if not api_key or not inbox_id or not to_addr:
         return False
 
-    from_addr = os.environ.get("CONTACT_FROM_EMAIL", "Hu & Swain Partners <onboarding@resend.dev>")
     rows = "".join(
-        f"<tr><td style='padding:4px 12px 4px 0'><b>{html.escape(k.title())}</b></td>"
-        f"<td>{html.escape(v) or '—'}</td></tr>"
+        f"<tr><td style='padding:4px 12px 4px 0;vertical-align:top'><b>{html.escape(k.title())}</b></td>"
+        f"<td style='white-space:pre-wrap'>{html.escape(v) or '—'}</td></tr>"
         for k, v in inquiry.items()
     )
+    text = "New inquiry from the Hu & Swain Partners website\n\n" + "\n".join(
+        f"{k.title()}: {v or '—'}" for k, v in inquiry.items()
+    ) + "\n\nReply to this email to respond directly to them."
     payload = {
-        "from": from_addr,
         "to": [to_addr],
-        "reply_to": inquiry["email"],
+        "reply_to": [inquiry["email"]],
         "subject": f"New DECA coaching inquiry — {inquiry['name']}",
-        "html": f"<h2>New inquiry</h2><table>{rows}</table>",
+        "text": text,
+        "html": (
+            "<h2>New inquiry from the Hu &amp; Swain Partners website</h2>"
+            f"<table>{rows}</table>"
+            "<p style='color:#666'>Reply to this email to respond directly to them.</p>"
+        ),
+        "labels": ["website-inquiry"],
     }
+    url = f"https://api.agentmail.to/v0/inboxes/{urllib.parse.quote(inbox_id, safe='')}/messages/send"
     req = urllib.request.Request(
-        "https://api.resend.com/emails",
+        url,
         data=json.dumps(payload).encode("utf-8"),
         headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=10) as resp:
-        return 200 <= resp.status < 300
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return 200 <= resp.status < 300
+    except urllib.error.HTTPError as exc:
+        print("[inquiry] AgentMail error:", exc.code, exc.read()[:500].decode("utf-8", "replace"))
+        return False
 
 
 class handler(BaseHTTPRequestHandler):
