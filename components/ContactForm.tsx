@@ -1,21 +1,26 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useLang } from "@/lib/i18n";
 
 type Status = "idle" | "sending" | "success" | "error";
+type MsgKey = "success" | "error" | "fixFields" | "network" | null;
 
 export default function ContactForm() {
+  const { t } = useLang();
+  const f = t.form;
   const [status, setStatus] = useState<Status>("idle");
-  const [message, setMessage] = useState("");
-  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  // Store message *keys*, not text, so messages follow the language toggle.
+  const [msgKey, setMsgKey] = useState<MsgKey>(null);
+  const [errorFields, setErrorFields] = useState<string[]>([]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
     setStatus("sending");
-    setFieldErrors({});
-    setMessage("");
+    setErrorFields([]);
+    setMsgKey(null);
 
     try {
       const res = await fetch("/api/contact", {
@@ -25,67 +30,72 @@ export default function ContactForm() {
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.ok) {
-        setFieldErrors(json.fields ?? {});
-        setMessage(json.error ?? "Something went wrong. Please try again.");
+        const fields = Object.keys(json.fields ?? {});
+        setErrorFields(fields);
+        setMsgKey(fields.length ? "fixFields" : "error");
         setStatus("error");
         return;
       }
       form.reset();
       setStatus("success");
-      setMessage("Thanks! We'll reach out within 24 hours to schedule your first session.");
+      setMsgKey("success");
     } catch {
       setStatus("error");
-      setMessage("Network error — please try again in a moment.");
+      setMsgKey("network");
     }
   }
 
   const err = (name: string) =>
-    fieldErrors[name] ? <small className="field-error">{fieldErrors[name]}</small> : null;
+    errorFields.includes(name) ? (
+      <small className="field-error">{f.fieldErrors[name] ?? f.fixFields}</small>
+    ) : null;
 
   return (
     <form className="form" onSubmit={onSubmit} noValidate>
       <div className="form-row">
         <label>
-          <span>Full name *</span>
-          <input name="name" type="text" placeholder="Jordan Lee" required autoComplete="name" />
+          <span>{f.name}</span>
+          <input name="name" type="text" placeholder={f.namePh} required autoComplete="name" />
           {err("name")}
         </label>
         <label>
-          <span>Email *</span>
-          <input name="email" type="email" placeholder="you@example.com" required autoComplete="email" />
+          <span>{f.email}</span>
+          <input name="email" type="email" placeholder={f.emailPh} required autoComplete="email" />
           {err("email")}
         </label>
       </div>
       <div className="form-row">
         <label>
-          <span>I am a…</span>
+          <span>{f.role}</span>
           <select name="role" defaultValue="Student">
-            <option>Student</option>
-            <option>Parent</option>
-            <option>DECA Advisor</option>
+            {f.roles.map((r) => (
+              <option key={r.value} value={r.value}>
+                {r.label}
+              </option>
+            ))}
           </select>
         </label>
         <label>
-          <span>School</span>
-          <input name="school" type="text" placeholder="Your high school" />
+          <span>{f.school}</span>
+          <input name="school" type="text" placeholder={f.schoolPh} />
         </label>
       </div>
       <label>
-        <span>DECA event / cluster</span>
-        <input name="event" type="text" placeholder="e.g. Hospitality Services Team Decision Making" />
+        <span>{f.event}</span>
+        <input name="event" type="text" placeholder={f.eventPh} />
       </label>
       <label>
-        <span>What are your goals? *</span>
-        <textarea name="message" rows={4} placeholder="Tell us where you are now and where you want to go (Provincials, States, ICDC…)" required />
+        <span>{f.message}</span>
+        <textarea name="message" rows={4} placeholder={f.messagePh} required />
         {err("message")}
       </label>
       {/* honeypot */}
       <input name="website" type="text" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
 
       <button className="btn btn-gold btn-lg btn-block" type="submit" disabled={status === "sending"}>
-        {status === "sending" ? <span className="spinner" /> : "Book My Session"}
+        {status === "sending" ? <span className="spinner" /> : f.submit}
       </button>
-      {message && <p className={`form-msg ${status}`}>{message}</p>}
+      {msgKey && <p className={`form-msg ${status}`}>{f[msgKey]}</p>}
     </form>
   );
 }

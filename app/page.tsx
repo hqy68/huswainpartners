@@ -1,3 +1,6 @@
+"use client";
+
+import { Fragment } from "react";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import ParticleField from "@/components/ParticleField";
@@ -8,81 +11,13 @@ import CursorGlow from "@/components/CursorGlow";
 import ContactForm from "@/components/ContactForm";
 import FAQ from "@/components/FAQ";
 import Logo from "@/components/Logo";
+import { useLang } from "@/lib/i18n";
 
-const programs = [
-  {
-    icon: "🎤",
-    title: "Roleplay Mastery",
-    text: "Live mock roleplays with judge-style scoring. Learn to structure, hit every performance indicator and close with confidence.",
-  },
-  {
-    icon: "📊",
-    title: "Case & Team Decision Making",
-    text: "Frameworks for analysing cases fast, dividing work with your partner and presenting a polished, unified solution.",
-  },
-  {
-    icon: "📝",
-    title: "Cluster Exam Prep",
-    text: "Targeted drills on the instructional areas that matter most, with tracked progress toward a 90%+ exam score.",
-  },
-  {
-    icon: "🏆",
-    title: "ICDC Stage Readiness",
-    text: "Pressure-tested practice for the international stage — timing, poise, Q&A handling and judge psychology.",
-  },
-];
-
-const steps = [
-  { n: "01", title: "Diagnostic", text: "A mock exam and roleplay pinpoint exactly where your points are hiding." },
-  { n: "02", title: "One-on-one coaching", text: "Weekly sessions with a coach who has competed on the international stage." },
-  { n: "03", title: "Compete & win", text: "Final simulations before every round — Districts, Provincials/States and ICDC." },
-];
-
-const schools = [
-  // US
-  { name: "University of Michigan · Ross", logo: "/logos/umich.png" },
-  { name: "Carnegie Mellon · Tepper", logo: "/logos/cmu.png" },
-  { name: "UT Austin · McCombs Honors", logo: "/logos/utexas.png" },
-  { name: "UNC Chapel Hill · Kenan-Flagler Honors", logo: "/logos/unc.png" },
-  { name: "UCLA · Mathematics/Economics", logo: "/logos/ucla.png" },
-  { name: "UC Davis · Honors", logo: "/logos/ucdavis.png" },
-  { name: "UC San Diego", logo: "/logos/ucsd.png" },
-  { name: "Northeastern University", logo: "/logos/northeastern.png" },
-  { name: "Wellesley College", logo: "/logos/wellesley.png" },
-  // Canada
-  { name: "Western University · Ivey", logo: "/logos/western.png" },
-  { name: "University of Waterloo", logo: "/logos/uwaterloo.png" },
-  { name: "McGill University", logo: "/logos/mcgill.png" },
-  { name: "University of Toronto", logo: "/logos/utoronto.png" },
-  { name: "Queen's University", logo: "/logos/queensu.png" },
-  { name: "McMaster University", logo: "/logos/mcmaster.png" },
-  { name: "University of Ottawa", logo: "/logos/uottawa.png" },
-];
-
-const faqs = [
-  {
-    q: "Who are the coaches?",
-    a: "Our coaches are former DECA competitors who placed at the International Career Development Conference (ICDC), including 2nd place in Personal Financial Literacy and 3rd place in Hospitality Services Team Decision Making at ICDC 2025.",
-  },
-  {
-    q: "Which DECA events do you coach?",
-    a: "We coach roleplay, team decision making and cluster exams across all major career clusters — Hospitality & Tourism, Finance, Marketing, Business Management & Administration, Entrepreneurship and more.",
-  },
-  {
-    q: "Are sessions online or in person?",
-    a: "Sessions are one-on-one and primarily online, so you can train with us from anywhere. In-person sessions may be available depending on location.",
-  },
-  {
-    q: "When should I start training?",
-    a: "The earlier the better — ideally before your district/regional competition. That said, we've helped students make major jumps in just a few weeks before Provincials/States.",
-  },
-  {
-    q: "Are you affiliated with DECA Inc.?",
-    a: "No. Hu & Swain Partners is an independent tutoring service and is not affiliated with or endorsed by DECA Inc.",
-  },
-];
-
+// All text lives in lib/translations.ts (English + Chinese).
 export default function Home() {
+  const { t } = useLang();
+  const { hero, results, programs, process, coaches, faq, book, footer } = t;
+
   return (
     <>
       <CursorGlow />
@@ -96,15 +31,15 @@ export default function Home() {
           <div className="container hero-inner">
             <Reveal variant="zoom">
               <div className="hero-badge">
-                <span className="dot" /> Now booking for the 2026–2027 DECA season
+                <span className="dot" /> {hero.badge}
               </div>
             </Reveal>
 
             <h1 className="hero-title">
-              <span className="line"><span className="word w1">TRAIN TO</span></span>
+              <span className="line"><span className="word w1">{hero.title1}</span></span>
               <span className="line">
-                <span className="word w2 gold-text">WIN AT</span>{" "}
-                <span className="word w3 gold-text">ICDC</span>
+                <span className="word w2 gold-text">{hero.title2}</span>{" "}
+                <span className="word w3 gold-text">{hero.title3}</span>
               </span>
             </h1>
 
@@ -116,39 +51,35 @@ export default function Home() {
 
             <Reveal delay={600}>
               <p className="hero-sub">
-                One-on-one DECA training from coaches who&apos;ve been on the <strong>international stage</strong>.
+                {hero.subBefore}
+                <strong>{hero.subStrong}</strong>
+                {hero.subAfter}
               </p>
             </Reveal>
 
             <Reveal delay={800}>
               <div className="hero-cta">
                 <a href="#book" className="btn btn-gold btn-lg">
-                  Book a Session <span className="arrow">→</span>
+                  {hero.cta} <span className="arrow">→</span>
                 </a>
                 <a href="#results" className="btn btn-ghost btn-lg">
-                  See Our Results
+                  {hero.results}
                 </a>
               </div>
             </Reveal>
 
             <Reveal delay={1000}>
               <div className="hero-mini">
-                <div>
-                  <b>2nd</b>
-                  <span>ICDC 2025 · Personal Financial Literacy</span>
-                </div>
-                <div>
-                  <b>3rd</b>
-                  <span>ICDC 2025 · Hospitality Services TDM</span>
-                </div>
-                <div>
-                  <b>2.2×</b>
-                  <span>ICDC qualifiers at A.Y. Jackson DECA</span>
-                </div>
+                {hero.mini.map((m) => (
+                  <div key={m.text}>
+                    <b>{m.b}</b>
+                    <span>{m.text}</span>
+                  </div>
+                ))}
               </div>
             </Reveal>
           </div>
-          <a href="#results" className="scroll-cue" aria-label="Scroll to results">
+          <a href="#results" className="scroll-cue" aria-label={hero.scroll}>
             <span />
           </a>
         </section>
@@ -158,12 +89,11 @@ export default function Home() {
           <div className="ticker-track">
             {Array.from({ length: 2 }).map((_, k) => (
               <div className="ticker-group" key={k}>
-                <span>ROLEPLAY</span><i>◆</i>
-                <span>CASE STUDIES</span><i>◆</i>
-                <span>CLUSTER EXAMS</span><i>◆</i>
-                <span>TEAM DECISION MAKING</span><i>◆</i>
-                <span>JUDGE Q&amp;A</span><i>◆</i>
-                <span>ICDC READY</span><i>◆</i>
+                {t.ticker.map((word) => (
+                  <Fragment key={word}>
+                    <span>{word}</span><i>◆</i>
+                  </Fragment>
+                ))}
               </div>
             ))}
           </div>
@@ -173,9 +103,11 @@ export default function Home() {
         <section id="results" className="section">
           <div className="container">
             <Reveal>
-              <p className="eyebrow">Proven on the international stage</p>
+              <p className="eyebrow">{results.eyebrow}</p>
               <h2 className="section-title">
-                Our coaches <span className="gold-text">medal</span> at ICDC.
+                {results.titleBefore}
+                <span className="gold-text">{results.titleGold}</span>
+                {results.titleAfter}
               </h2>
             </Reveal>
 
@@ -185,16 +117,16 @@ export default function Home() {
                   <div className="photo-wrap">
                     <Image
                       src="/images/icdc-3rd-place.jpg"
-                      alt="Hu & Swain coaches receiving 3rd place at ICDC 2025"
+                      alt={results.third.alt}
                       fill
                       sizes="(max-width: 800px) 100vw, 50vw"
                       priority
                     />
-                    <span className="place-badge bronze">3RD</span>
+                    <span className="place-badge bronze">{results.third.badge}</span>
                   </div>
                   <div className="photo-caption">
-                    <strong>ICDC 2025 — 3rd Place</strong>
-                    <span>Hospitality Services Team Decision Making</span>
+                    <strong>{results.third.title}</strong>
+                    <span>{results.third.event}</span>
                   </div>
                 </TiltCard>
               </Reveal>
@@ -203,15 +135,15 @@ export default function Home() {
                   <div className="photo-wrap">
                     <Image
                       src="/images/icdc-2nd-place.jpg"
-                      alt="Hu & Swain coach receiving 2nd place at ICDC 2025"
+                      alt={results.second.alt}
                       fill
                       sizes="(max-width: 800px) 100vw, 50vw"
                     />
-                    <span className="place-badge silver">2ND</span>
+                    <span className="place-badge silver">{results.second.badge}</span>
                   </div>
                   <div className="photo-caption">
-                    <strong>ICDC 2025 — 2nd Place</strong>
-                    <span>Personal Financial Literacy</span>
+                    <strong>{results.second.title}</strong>
+                    <span>{results.second.event}</span>
                   </div>
                 </TiltCard>
               </Reveal>
@@ -219,7 +151,7 @@ export default function Home() {
 
             <Reveal>
               <h3 className="subhead">
-                <span>Our results at A.Y. Jackson DECA (2025–2026)</span>
+                <span>{results.subhead}</span>
               </h3>
             </Reveal>
 
@@ -227,19 +159,19 @@ export default function Home() {
               <Reveal delay={0}>
                 <div className="stat">
                   <div className="stat-num"><CountUp to={50} suffix="%" /></div>
-                  <p>ICDC qualification rate in the Hospitality cluster</p>
+                  <p>{results.stats[0]}</p>
                 </div>
               </Reveal>
               <Reveal delay={120}>
                 <div className="stat">
                   <div className="stat-num"><CountUp to={89} suffix="%" /></div>
-                  <p>average exam score</p>
+                  <p>{results.stats[1]}</p>
                 </div>
               </Reveal>
               <Reveal delay={240}>
                 <div className="stat">
                   <div className="stat-num"><CountUp to={90} suffix="%" /></div>
-                  <p>average case score</p>
+                  <p>{results.stats[2]}</p>
                 </div>
               </Reveal>
               <Reveal delay={360}>
@@ -247,7 +179,7 @@ export default function Home() {
                   <div className="stat-num">
                     10 <span className="stat-arrow">→</span> <CountUp from={10} to={22} />
                   </div>
-                  <p>ICDC qualifiers at A.Y. Jackson DECA</p>
+                  <p>{results.stats[3]}</p>
                 </div>
               </Reveal>
             </div>
@@ -258,17 +190,16 @@ export default function Home() {
         <section id="programs" className="section section-alt">
           <div className="container">
             <Reveal>
-              <p className="eyebrow">What we train</p>
+              <p className="eyebrow">{programs.eyebrow}</p>
               <h2 className="section-title">
-                Every point counts. <span className="gold-text">We find them all.</span>
+                {programs.titleBefore}
+                <span className="gold-text">{programs.titleGold}</span>
               </h2>
-              <p className="section-lead">
-                Personalized, one-on-one coaching built around your event, your strengths and the exact way DECA judges score.
-              </p>
+              <p className="section-lead">{programs.lead}</p>
             </Reveal>
             <div className="programs">
-              {programs.map((p, i) => (
-                <Reveal key={p.title} delay={i * 110}>
+              {programs.items.map((p, i) => (
+                <Reveal key={p.icon} delay={i * 110}>
                   <TiltCard className="program-card" max={8}>
                     <div className="program-icon">{p.icon}</div>
                     <h3>{p.title}</h3>
@@ -284,14 +215,15 @@ export default function Home() {
         <section id="process" className="section">
           <div className="container">
             <Reveal>
-              <p className="eyebrow">How it works</p>
+              <p className="eyebrow">{process.eyebrow}</p>
               <h2 className="section-title">
-                From first session to <span className="gold-text">the stage.</span>
+                {process.titleBefore}
+                <span className="gold-text">{process.titleGold}</span>
               </h2>
             </Reveal>
             <div className="steps">
               <div className="steps-line" aria-hidden="true" />
-              {steps.map((s, i) => (
+              {process.steps.map((s, i) => (
                 <Reveal key={s.n} delay={i * 140} className="step">
                   <div className="step-num"><span>{s.n}</span></div>
                   <h3>{s.title}</h3>
@@ -306,42 +238,34 @@ export default function Home() {
         <section id="coaches" className="section section-alt">
           <div className="container">
             <Reveal>
-              <p className="eyebrow">Our coaches were accepted to</p>
+              <p className="eyebrow">{coaches.eyebrow}</p>
               <h2 className="section-title">
-                Coached by students headed to <span className="gold-text">top programs.</span>
+                {coaches.titleBefore}
+                <span className="gold-text">{coaches.titleGold}</span>
               </h2>
             </Reveal>
 
             <div className="highlight-cards">
-              <Reveal variant="left">
-                <div className="highlight">
-                  <div className="highlight-logo">
-                    <Image src="/logos/umich.png" alt="University of Michigan logo" width={88} height={88} />
+              {coaches.highlights.map((h, i) => (
+                <Reveal key={h.logo} variant={i === 0 ? "left" : "right"} delay={i * 120}>
+                  <div className="highlight">
+                    <div className="highlight-logo">
+                      <Image src={h.logo} alt={`${h.name} ${coaches.logoAlt}`} width={88} height={88} />
+                    </div>
+                    <div>
+                      <strong>{h.name}</strong>
+                      <span>{h.program}</span>
+                    </div>
                   </div>
-                  <div>
-                    <strong>University of Michigan</strong>
-                    <span>Ross School of Business</span>
-                  </div>
-                </div>
-              </Reveal>
-              <Reveal variant="right" delay={120}>
-                <div className="highlight">
-                  <div className="highlight-logo">
-                    <Image src="/logos/queensu.png" alt="Queen's University logo" width={88} height={88} />
-                  </div>
-                  <div>
-                    <strong>Queen&apos;s University</strong>
-                    <span>Health Sciences</span>
-                  </div>
-                </div>
-              </Reveal>
+                </Reveal>
+              ))}
             </div>
           </div>
 
-          <div className="schools" aria-label="Universities our coaches were accepted to">
+          <div className="schools" aria-label={coaches.schoolsLabel}>
             <div className="schools-track">
-              {[...schools, ...schools].map((s, i) => (
-                <span key={i} className="school-pill" aria-hidden={i >= schools.length ? true : undefined}>
+              {[...coaches.schools, ...coaches.schools].map((s, i) => (
+                <span key={i} className="school-pill" aria-hidden={i >= coaches.schools.length ? true : undefined}>
                   <span className="school-logo">
                     <Image src={s.logo} alt="" width={36} height={36} />
                   </span>
@@ -356,11 +280,11 @@ export default function Home() {
         <section id="faq" className="section">
           <div className="container narrow">
             <Reveal>
-              <p className="eyebrow">FAQ</p>
-              <h2 className="section-title">Questions, answered.</h2>
+              <p className="eyebrow">{faq.eyebrow}</p>
+              <h2 className="section-title">{faq.title}</h2>
             </Reveal>
             <Reveal delay={100}>
-              <FAQ items={faqs} />
+              <FAQ items={faq.items} />
             </Reveal>
           </div>
         </section>
@@ -369,17 +293,17 @@ export default function Home() {
         <section id="book" className="section book">
           <div className="container book-inner">
             <Reveal variant="left" className="book-copy">
-              <p className="eyebrow">Ready to qualify for ICDC?</p>
+              <p className="eyebrow">{book.eyebrow}</p>
               <h2 className="section-title">
-                Your path to the <span className="gold-text">international stage</span> starts here.
+                {book.titleBefore}
+                <span className="gold-text">{book.titleGold}</span>
+                {book.titleAfter}
               </h2>
-              <p className="section-lead">
-                Tell us about your event and goals. We&apos;ll match you with a coach and get your training started.
-              </p>
+              <p className="section-lead">{book.lead}</p>
               <ul className="checks">
-                <li>One-on-one sessions tailored to your event</li>
-                <li>Coaches who placed at ICDC 2025</li>
-                <li>Flexible online scheduling</li>
+                {book.checks.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
               </ul>
             </Reveal>
             <Reveal variant="right" delay={150} className="book-form">
@@ -401,10 +325,8 @@ export default function Home() {
               <span>PARTNERS</span>
             </span>
           </a>
-          <p className="disclaimer">
-            Hu &amp; Swain Partners is an independent tutoring service, not affiliated with DECA Inc.
-          </p>
-          <p className="copy">© {new Date().getFullYear()} Hu &amp; Swain Partners. All rights reserved.</p>
+          <p className="disclaimer">{footer.disclaimer}</p>
+          <p className="copy">© {new Date().getFullYear()} Hu &amp; Swain Partners. {footer.rights}</p>
         </div>
       </footer>
     </>

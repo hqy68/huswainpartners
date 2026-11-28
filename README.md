@@ -42,5 +42,9 @@ npm run dev:api      # in a second terminal: Python API on :5328 (proxied at /ap
    Without them, submissions still succeed and are visible in Vercel → Logs.
 
 ## Editing content
-All copy (programs, steps, universities, FAQ) lives at the top of `app/page.tsx`.
+All copy (programs, steps, universities, FAQ, form labels) lives in `lib/translations.ts`, in English (`en`) and Simplified Chinese (`zh`).
+Edit both languages together; TypeScript will flag a Chinese entry that's missing.
+
+The site defaults to English. Visitors switch with the **EN / 中文** button in the navbar (their choice is remembered),
+or you can share a link that opens in Chinese: `https://<your-site>/?lang=zh`.
 Photos are in `public/images/`; replace them with higher-resolution originals for best quality.

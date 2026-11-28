@@ -2,16 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
-
-const links = [
-  { href: "#results", label: "Results" },
-  { href: "#programs", label: "Programs" },
-  { href: "#process", label: "How It Works" },
-  { href: "#coaches", label: "Coaches" },
-  { href: "#faq", label: "FAQ" },
-];
+import { useLang } from "@/lib/i18n";
 
 export default function Navbar() {
+  const { lang, t, setLang } = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -36,7 +30,7 @@ export default function Navbar() {
     <header className={`nav ${scrolled ? "nav-scrolled" : ""}`}>
       <div className="nav-progress" style={{ width: `${progress}%` }} />
       <div className="container nav-inner">
-        <a href="#top" className="brand" aria-label="Hu & Swain Partners home">
+        <a href="#top" className="brand" aria-label={t.nav.home}>
           <Logo size={42} />
           <span className="brand-divider" />
           <span className="brand-text">
@@ -45,27 +39,39 @@ export default function Navbar() {
           </span>
         </a>
 
-        <nav className={`nav-links ${open ? "open" : ""}`} aria-label="Primary">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
-              {l.label}
+        <div className="nav-right">
+          <nav className={`nav-links ${open ? "open" : ""}`} aria-label="Primary">
+            {t.nav.links.map((l) => (
+              <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
+                {l.label}
+              </a>
+            ))}
+            <a href="#book" className="btn btn-gold btn-sm" onClick={() => setOpen(false)}>
+              {t.nav.book}
             </a>
-          ))}
-          <a href="#book" className="btn btn-gold btn-sm" onClick={() => setOpen(false)}>
-            Book a Session
-          </a>
-        </nav>
+          </nav>
 
-        <button
-          className={`burger ${open ? "open" : ""}`}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+          <button
+            type="button"
+            className="lang-toggle"
+            onClick={() => setLang(lang === "en" ? "zh" : "en")}
+            aria-label={t.nav.switchLabel}
+            lang={lang === "en" ? "zh-CN" : "en"}
+          >
+            {t.nav.switchTo}
+          </button>
+
+          <button
+            className={`burger ${open ? "open" : ""}`}
+            aria-label={t.nav.menu}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
       </div>
     </header>
   );
