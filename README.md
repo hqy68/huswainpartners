@@ -1,0 +1,44 @@
+# Hu & Swain Partners — DECA Coaching Website
+
+Marketing site for Hu & Swain Partners, a one-on-one DECA coaching service.
+
+- **Frontend:** Next.js 15 (App Router, TypeScript), custom CSS (navy & gold theme matching the poster)
+- **Backend:** Python Serverless Function (`api/contact.py`) for booking inquiries
+- **Hosting:** Vercel, deployed from GitHub
+
+## Effects
+Gold particle field (reacts to the cursor) · shimmering gold headline · word-by-word hero reveal ·
+scroll-reveal animations · count-up stats · 3D tilt cards with glare · rotating gold borders on stats ·
+infinite tickers · cursor spotlight · scroll progress bar · animated FAQ accordion.
+
+## Run locally
+Requires Node.js 18.18+ and Python 3.9+.
+
+```bash
+npm install
+npm run dev          # http://localhost:3000
+npm run dev:api      # in a second terminal: Python API on :5328 (proxied at /api/*)
+```
+
+## Deploy (GitHub → Vercel)
+1. Push this folder to a new GitHub repository:
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial site"
+   git branch -M main
+   git remote add origin https://github.com/<you>/hu-swain-partners.git
+   git push -u origin main
+   ```
+2. On https://vercel.com/new, import the repository. Framework preset: **Next.js** (auto-detected). Click **Deploy**.
+   Vercel automatically deploys `api/contact.py` as a Python function at `/api/contact`.
+3. *(Optional)* To receive form submissions by email, add these env vars in Vercel → Settings → Environment Variables, then redeploy:
+   - `RESEND_API_KEY` — from https://resend.com
+   - `CONTACT_TO_EMAIL` — your inbox
+   - `CONTACT_FROM_EMAIL` — a verified sender (defaults to `onboarding@resend.dev`)
+
+   Without them, submissions still succeed and are visible in Vercel → Logs.
+
+## Editing content
+All copy (programs, steps, universities, FAQ) lives at the top of `app/page.tsx`.
+Photos are in `public/images/`; replace them with higher-resolution originals for best quality.
