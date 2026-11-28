@@ -33,10 +33,9 @@ const programs = [
 ];
 
 const steps = [
-  { n: "01", title: "Free consultation", text: "We learn your event, experience and goals, then map out a training plan." },
-  { n: "02", title: "Diagnostic", text: "A mock exam and roleplay pinpoint exactly where your points are hiding." },
-  { n: "03", title: "One-on-one coaching", text: "Weekly sessions with a coach who has competed on the international stage." },
-  { n: "04", title: "Compete & win", text: "Final simulations before every round — Districts, Provincials/States and ICDC." },
+  { n: "01", title: "Diagnostic", text: "A mock exam and roleplay pinpoint exactly where your points are hiding." },
+  { n: "02", title: "One-on-one coaching", text: "Weekly sessions with a coach who has competed on the international stage." },
+  { n: "03", title: "Compete & win", text: "Final simulations before every round — Districts, Provincials/States and ICDC." },
 ];
 
 const schools = [
@@ -124,7 +123,7 @@ export default function Home() {
             <Reveal delay={800}>
               <div className="hero-cta">
                 <a href="#book" className="btn btn-gold btn-lg">
-                  Book a Free Consultation <span className="arrow">→</span>
+                  Book a Session <span className="arrow">→</span>
                 </a>
                 <a href="#results" className="btn btn-ghost btn-lg">
                   See Our Results
@@ -375,7 +374,7 @@ export default function Home() {
                 Your path to the <span className="gold-text">international stage</span> starts here.
               </h2>
               <p className="section-lead">
-                Tell us about your event and goals. We&apos;ll match you with a coach and set up a free consultation.
+                Tell us about your event and goals. We&apos;ll match you with a coach and get your training started.
               </p>
               <ul className="checks">
                 <li>One-on-one sessions tailored to your event</li>

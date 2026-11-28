@@ -83,7 +83,7 @@ export default function ContactForm() {
       <input name="website" type="text" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
 
       <button className="btn btn-gold btn-lg btn-block" type="submit" disabled={status === "sending"}>
-        {status === "sending" ? <span className="spinner" /> : "Book My Free Consultation"}
+        {status === "sending" ? <span className="spinner" /> : "Book My Session"}
       </button>
       {message && <p className={`form-msg ${status}`}>{message}</p>}
     </form>
