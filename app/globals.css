@@ -850,12 +850,21 @@ a {
   border: 1px solid var(--line);
   background: rgba(10, 18, 32, 0.6);
 }
-.highlight-num {
-  font-family: var(--font-display);
-  font-size: 64px;
-  line-height: 1;
-  color: var(--gold);
-  min-width: 110px;
+.highlight-logo {
+  flex-shrink: 0;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--gold);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.highlight-logo img {
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
 }
 .highlight strong {
   display: block;
@@ -881,13 +890,30 @@ a {
 }
 .school-pill {
   flex-shrink: 0;
-  padding: 14px 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 24px 8px 8px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.03);
   font-weight: 600;
   white-space: nowrap;
   transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.school-logo {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+}
+.school-logo img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
 }
 .school-pill:hover {
   background: var(--gold);
@@ -1211,7 +1237,7 @@ a {
   .highlight {
     flex-direction: column;
     text-align: center;
-    gap: 10px;
+    gap: 14px;
   }
 }
 

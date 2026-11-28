@@ -40,17 +40,17 @@ const steps = [
 ];
 
 const schools = [
-  "University of Michigan · Ross",
-  "UCLA",
-  "Carnegie Mellon University",
-  "UNC Chapel Hill",
-  "UT Austin",
-  "University of Waterloo",
-  "University of Toronto",
-  "Queen's University",
-  "Western University",
-  "McMaster University",
-  "University of Ottawa",
+  { name: "University of Michigan · Ross", logo: "/logos/umich.png" },
+  { name: "UCLA", logo: "/logos/ucla.png" },
+  { name: "Carnegie Mellon University", logo: "/logos/cmu.png" },
+  { name: "UNC Chapel Hill", logo: "/logos/unc.png" },
+  { name: "UT Austin", logo: "/logos/utexas.png" },
+  { name: "University of Waterloo", logo: "/logos/uwaterloo.png" },
+  { name: "University of Toronto", logo: "/logos/utoronto.png" },
+  { name: "Queen's University", logo: "/logos/queensu.png" },
+  { name: "Western University", logo: "/logos/western.png" },
+  { name: "McMaster University", logo: "/logos/mcmaster.png" },
+  { name: "University of Ottawa", logo: "/logos/uottawa.png" },
 ];
 
 const faqs = [
@@ -309,19 +309,23 @@ export default function Home() {
             <div className="highlight-cards">
               <Reveal variant="left">
                 <div className="highlight">
-                  <div className="highlight-num"><CountUp to={4} suffix="%" /></div>
+                  <div className="highlight-logo">
+                    <Image src="/logos/umich.png" alt="University of Michigan logo" width={88} height={88} />
+                  </div>
                   <div>
                     <strong>University of Michigan</strong>
-                    <span>School of Business acceptance rate</span>
+                    <span>Ross School of Business</span>
                   </div>
                 </div>
               </Reveal>
               <Reveal variant="right" delay={120}>
                 <div className="highlight">
-                  <div className="highlight-num"><CountUp to={6} suffix="%" /></div>
+                  <div className="highlight-logo">
+                    <Image src="/logos/queensu.png" alt="Queen's University logo" width={88} height={88} />
+                  </div>
                   <div>
                     <strong>Queen&apos;s University</strong>
-                    <span>Health Sciences acceptance rate</span>
+                    <span>Health Sciences</span>
                   </div>
                 </div>
               </Reveal>
@@ -331,7 +335,12 @@ export default function Home() {
           <div className="schools" aria-label="Universities our coaches were accepted to">
             <div className="schools-track">
               {[...schools, ...schools].map((s, i) => (
-                <span key={i} className="school-pill">{s}</span>
+                <span key={i} className="school-pill" aria-hidden={i >= schools.length ? true : undefined}>
+                  <span className="school-logo">
+                    <Image src={s.logo} alt="" width={36} height={36} />
+                  </span>
+                  {s.name}
+                </span>
               ))}
             </div>
           </div>
