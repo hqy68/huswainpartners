@@ -35,7 +35,7 @@ npm run dev:api      # in a second terminal: Python API on :5328 (proxied at /ap
 3. *(Optional)* To receive form submissions by email (sent through AgentMail), add these env vars in Vercel → Settings → Environment Variables, then redeploy:
    - `AGENTMAIL_API_KEY` — an API key from the AgentMail dashboard (https://agentmail.to)
    - `AGENTMAIL_INBOX_ID` — the AgentMail inbox that sends the notification (e.g. `you@agentmail.to`)
-   - `CONTACT_TO_EMAIL` — the inbox that should receive inquiries
+   - `CONTACT_TO_EMAIL` — the address that receives inquiries; separate several with commas (e.g. `a@example.com, b@example.com`)
 
    Replying to a notification email goes straight to the person who filled in the form.
 

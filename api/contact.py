@@ -7,7 +7,7 @@ POST /api/contact  (JSON body)
 Optional environment variables (set in Vercel → Project → Settings → Environment Variables):
   AGENTMAIL_API_KEY   API key from the AgentMail dashboard (https://agentmail.to)
   AGENTMAIL_INBOX_ID  AgentMail inbox that sends the notification, e.g. hu-2768@agentmail.to
-  CONTACT_TO_EMAIL    Address that receives inquiries
+  CONTACT_TO_EMAIL    Address(es) that receive inquiries; comma-separate multiple addresses
 
 Without these, inquiries are validated and written to the function logs
 (viewable in the Vercel dashboard), so the form still works out of the box.
@@ -48,8 +48,9 @@ def send_email(inquiry):
     """Email the inquiry to CONTACT_TO_EMAIL via AgentMail. Returns True if sent."""
     api_key = os.environ.get("AGENTMAIL_API_KEY")
     inbox_id = os.environ.get("AGENTMAIL_INBOX_ID")
-    to_addr = os.environ.get("CONTACT_TO_EMAIL")
-    if not api_key or not inbox_id or not to_addr:
+    # One or more recipients, comma-separated: "a@example.com, b@example.com"
+    to_addrs = [a.strip() for a in os.environ.get("CONTACT_TO_EMAIL", "").split(",") if a.strip()]
+    if not api_key or not inbox_id or not to_addrs:
         return False
 
     rows = "".join(
@@ -61,7 +62,7 @@ def send_email(inquiry):
         f"{k.title()}: {v or '—'}" for k, v in inquiry.items()
     ) + "\n\nReply to this email to respond directly to them."
     payload = {
-        "to": [to_addr],
+        "to": to_addrs,
         "reply_to": [inquiry["email"]],
         "subject": f"New DECA coaching inquiry — {inquiry['name']}",
         "text": text,
