@@ -883,7 +883,7 @@ a {
   display: flex;
   gap: 16px;
   width: max-content;
-  animation: scrollX 40s linear infinite;
+  animation: scrollX 60s linear infinite;
 }
 .schools:hover .schools-track {
   animation-play-state: paused;

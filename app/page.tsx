@@ -40,15 +40,22 @@ const steps = [
 ];
 
 const schools = [
+  // US
   { name: "University of Michigan · Ross", logo: "/logos/umich.png" },
-  { name: "UCLA", logo: "/logos/ucla.png" },
-  { name: "Carnegie Mellon University", logo: "/logos/cmu.png" },
-  { name: "UNC Chapel Hill", logo: "/logos/unc.png" },
-  { name: "UT Austin", logo: "/logos/utexas.png" },
+  { name: "Carnegie Mellon · Tepper", logo: "/logos/cmu.png" },
+  { name: "UT Austin · McCombs Honors", logo: "/logos/utexas.png" },
+  { name: "UNC Chapel Hill · Kenan-Flagler Honors", logo: "/logos/unc.png" },
+  { name: "UCLA · Mathematics/Economics", logo: "/logos/ucla.png" },
+  { name: "UC Davis · Honors", logo: "/logos/ucdavis.png" },
+  { name: "UC San Diego", logo: "/logos/ucsd.png" },
+  { name: "Northeastern University", logo: "/logos/northeastern.png" },
+  { name: "Wellesley College", logo: "/logos/wellesley.png" },
+  // Canada
+  { name: "Western University · Ivey", logo: "/logos/western.png" },
   { name: "University of Waterloo", logo: "/logos/uwaterloo.png" },
+  { name: "McGill University", logo: "/logos/mcgill.png" },
   { name: "University of Toronto", logo: "/logos/utoronto.png" },
   { name: "Queen's University", logo: "/logos/queensu.png" },
-  { name: "Western University", logo: "/logos/western.png" },
   { name: "McMaster University", logo: "/logos/mcmaster.png" },
   { name: "University of Ottawa", logo: "/logos/uottawa.png" },
 ];
